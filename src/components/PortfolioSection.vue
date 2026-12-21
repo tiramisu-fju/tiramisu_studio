@@ -56,12 +56,30 @@ const works: Work[] = [
     ],
     tags: ['PWA', '多人共享', '資料視覺化', '角色設計'],
     screens: [
-      { src: '/works/maomaoshu7/01-home.png', caption: '首頁' },
-      { src: '/works/maomaoshu7/02-feed.png', caption: '快速記錄' },
-      { src: '/works/maomaoshu7/03-timeline.png', caption: '時間軸' },
-      { src: '/works/maomaoshu7/04-calendar.png', caption: '月曆檢視' },
-      { src: '/works/maomaoshu7/05-stats.png', caption: '統計圖表' },
-      { src: '/works/maomaoshu7/06-pets.png', caption: '多寵物管理' }
+      { src: '/works/maomaoshu8/S__124166147.jpg', caption: '首頁' },
+      { src: '/works/maomaoshu8/S__124166148.jpg', caption: '快速記錄' },
+      { src: '/works/maomaoshu8/S__124166149.jpg', caption: '多寵物管理' },
+      { src: '/works/maomaoshu8/S__124166150.jpg', caption: '任務提醒' },
+      { src: '/works/maomaoshu8/S__124166151.jpg', caption: '家庭與設定' }
+    ]
+  },
+  {
+    title: '小資麥當當',
+    category: '個人產品 · 點餐省錢工具',
+    tagline: '幫你算出最便宜的點法',
+    desc: '揪團買速食時，套餐、1+1、甜心卡、加購和會員點數怎麼搭最划算？只要選好大家要吃什麼，系統自動比對所有組合，算出付現最少的點法。',
+    features: [
+      '自動搭配套餐、優惠券與點數，算出最低付現金額',
+      '依點餐時間與取餐方式（店內、得來速、外送）過濾可用優惠',
+      '會員點數、點點卡餘額一起納入計算',
+      '完整菜單與優惠列表，可搜尋、依分類瀏覽'
+    ],
+    tags: ['PWA', '最佳化演算法', '角色設計'],
+    screens: [
+      { src: '/works/madangdang/S__124174339.jpg', caption: '點餐設定' },
+      { src: '/works/madangdang/S__124174340.jpg', caption: '最便宜的點法' },
+      { src: '/works/madangdang/S__124174341.jpg', caption: '菜單' },
+      { src: '/works/madangdang/S__124174343.jpg', caption: '優惠與點數' }
     ]
   },
   {
