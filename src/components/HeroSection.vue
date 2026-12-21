@@ -71,7 +71,7 @@ const stats = [
         <div class="hero-visual">
           <div class="hero-visual-scroll">
             <div class="hero-cake">
-              <img src="/brand/hero-cake.webp" alt="" width="465" height="468" fetchpriority="high">
+              <img src="/brand/hero-cake.webp" alt="" width="800" height="700" fetchpriority="high">
             </div>
 
             <div class="brand-lockup">
