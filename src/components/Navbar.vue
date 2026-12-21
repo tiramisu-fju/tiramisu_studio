@@ -17,7 +17,11 @@ const closeMenu = () => {
     <div class="navbar-container">
       <!-- Logo -->
       <a href="#top" class="brand-logo" @click="closeMenu">
-        <img class="brand-icon" src="/brand/logo-icon.webp" alt="" width="44" height="44">
+        <!-- 游標環繞蛋糕動畫；偏好減少動態效果時改顯示靜態 logo -->
+        <picture>
+          <source media="(prefers-reduced-motion: reduce)" srcset="/brand/logo-icon.webp">
+          <img class="brand-icon" src="/brand/logo-anim.webp" alt="" width="44" height="44">
+        </picture>
         <span class="brand-text">緹拉米蘇</span>
         <span class="brand-sub">Tiramisu Web Studio</span>
       </a>
