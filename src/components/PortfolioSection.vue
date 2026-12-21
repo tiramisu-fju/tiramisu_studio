@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue'
+
 interface Screen {
   src: string
   caption: string
@@ -102,6 +104,66 @@ const works: Work[] = [
     ]
   }
 ]
+
+// ── 截圖放大檢視 ──
+const viewer = ref<{ w: number; i: number } | null>(null)
+const viewWork = computed(() => (viewer.value ? works[viewer.value.w] : null))
+const viewScreen = computed(() =>
+  viewer.value && viewWork.value ? viewWork.value.screens[viewer.value.i] : null
+)
+const closeBtn = ref<HTMLButtonElement | null>(null)
+let lastFocus: HTMLElement | null = null
+let touchX: number | null = null
+
+function openViewer(w: number, i: number, e: Event) {
+  lastFocus = e.currentTarget as HTMLElement
+  viewer.value = { w, i }
+}
+
+function closeViewer() {
+  viewer.value = null
+  lastFocus?.focus()
+}
+
+function step(d: number) {
+  if (!viewer.value || !viewWork.value) return
+  const n = viewWork.value.screens.length
+  viewer.value = { w: viewer.value.w, i: (viewer.value.i + d + n) % n }
+}
+
+function onKey(e: KeyboardEvent) {
+  if (e.key === 'Escape') closeViewer()
+  else if (e.key === 'ArrowLeft') step(-1)
+  else if (e.key === 'ArrowRight') step(1)
+}
+
+function onTouchStart(e: TouchEvent) {
+  touchX = e.touches[0]?.clientX ?? null
+}
+
+function onTouchEnd(e: TouchEvent) {
+  const end = e.changedTouches[0]?.clientX
+  if (touchX === null || end === undefined) return
+  const dx = end - touchX
+  touchX = null
+  if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1)
+}
+
+watch(viewer, (v, old) => {
+  if (v && !old) {
+    document.body.style.overflow = 'hidden'
+    window.addEventListener('keydown', onKey)
+    nextTick(() => closeBtn.value?.focus())
+  } else if (!v) {
+    document.body.style.overflow = ''
+    window.removeEventListener('keydown', onKey)
+  }
+})
+
+onBeforeUnmount(() => {
+  document.body.style.overflow = ''
+  window.removeEventListener('keydown', onKey)
+})
 </script>
 
 <template>
@@ -113,7 +175,7 @@ const works: Work[] = [
         從需求訪談到上線，每一個畫面都是我們親手規劃與開發的。
       </p>
 
-      <article v-for="w in works" :key="w.title" v-reveal="200" class="work-card">
+      <article v-for="(w, wi) in works" :key="w.title" v-reveal="200" class="work-card">
         <div class="work-info">
           <p class="work-category">{{ w.category }}</p>
           <h3 class="work-title">{{ w.title }}</h3>
@@ -131,18 +193,71 @@ const works: Work[] = [
         </div>
 
         <div class="work-gallery" tabindex="0" :aria-label="`${w.title} 畫面截圖，可左右滑動`">
-          <figure v-for="s in w.screens" :key="s.src" :class="w.device === 'desktop' ? 'desktop' : 'phone'">
+          <figure v-for="(s, si) in w.screens" :key="s.src" :class="w.device === 'desktop' ? 'desktop' : 'phone'">
             <div v-if="w.device === 'desktop'" class="desktop-bar" aria-hidden="true">
               <span></span><span></span><span></span>
             </div>
-            <div :class="w.device === 'desktop' ? 'desktop-frame' : 'phone-frame'">
+            <button
+              type="button"
+              class="shot-btn"
+              :class="w.device === 'desktop' ? 'desktop-frame' : 'phone-frame'"
+              :aria-label="`放大檢視：${s.caption}`"
+              @click="openViewer(wi, si, $event)"
+            >
               <img :src="s.src" :alt="`${w.title}：${s.caption}`" loading="lazy" decoding="async" />
-            </div>
+            </button>
             <figcaption>{{ s.caption }}</figcaption>
           </figure>
         </div>
       </article>
     </div>
+
+    <Teleport to="body">
+      <Transition name="lightbox">
+        <div
+          v-if="viewer && viewWork && viewScreen"
+          class="lightbox"
+          role="dialog"
+          aria-modal="true"
+          :aria-label="`${viewWork.title} 截圖放大檢視`"
+          @click.self="closeViewer"
+          @touchstart.passive="onTouchStart"
+          @touchend="onTouchEnd"
+        >
+          <button ref="closeBtn" type="button" class="lb-btn lb-close" aria-label="關閉" @click="closeViewer">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+          </button>
+
+          <button
+            v-if="viewWork.screens.length > 1"
+            type="button"
+            class="lb-btn lb-nav lb-prev"
+            aria-label="上一張"
+            @click="step(-1)"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+          </button>
+
+          <figure class="lb-figure" :class="viewWork.device === 'desktop' ? 'is-desktop' : 'is-phone'">
+            <img :key="viewScreen.src" :src="viewScreen.src" :alt="`${viewWork.title}：${viewScreen.caption}`" />
+            <figcaption>
+              <span class="lb-caption">{{ viewWork.title }}・{{ viewScreen.caption }}</span>
+              <span class="lb-count">{{ viewer.i + 1 }} / {{ viewWork.screens.length }}</span>
+            </figcaption>
+          </figure>
+
+          <button
+            v-if="viewWork.screens.length > 1"
+            type="button"
+            class="lb-btn lb-nav lb-next"
+            aria-label="下一張"
+            @click="step(1)"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+          </button>
+        </div>
+      </Transition>
+    </Teleport>
   </section>
 </template>
 
@@ -371,6 +486,163 @@ const works: Work[] = [
   object-fit: cover;
   object-position: top;
   display: block;
+}
+
+/* Screenshot frames are buttons that open the viewer */
+.shot-btn {
+  display: block;
+  width: 100%;
+  padding: 0;
+  font: inherit;
+  cursor: zoom-in;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.shot-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.desktop:hover .desktop-frame {
+  box-shadow: var(--shadow-lg);
+}
+
+/* ── Lightbox ── */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 64px 20px 24px;
+  background: rgba(30, 12, 4, 0.88);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.lb-figure {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.lb-figure img {
+  display: block;
+  max-width: 100%;
+  object-fit: contain;
+  border-radius: var(--radius-lg);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+  background: var(--bg-card-warm);
+}
+
+.lb-figure.is-phone img {
+  max-height: calc(100vh - 140px);
+  max-height: calc(100dvh - 140px);
+}
+
+.lb-figure.is-desktop img {
+  max-width: min(1200px, 100%);
+  max-height: calc(100vh - 140px);
+  max-height: calc(100dvh - 140px);
+}
+
+.lb-figure figcaption {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  margin-top: 14px;
+  color: var(--text-white);
+  font-size: 15px;
+}
+
+.lb-count {
+  font-size: 13px;
+  color: var(--text-light);
+}
+
+.lb-btn {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+  color: var(--text-white);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.lb-btn:hover {
+  background: rgba(255, 255, 255, 0.26);
+}
+
+.lb-btn:focus-visible {
+  outline: 2px solid var(--ladyfinger);
+  outline-offset: 2px;
+}
+
+.lb-btn svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.lb-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+}
+
+/* 手機：左右按鈕疊在圖片兩側，也可以滑動切換 */
+@media (max-width: 640px) {
+  .lightbox {
+    padding: 64px 12px 20px;
+  }
+
+  .lb-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(30, 12, 4, 0.55);
+  }
+
+  .lb-prev {
+    left: 8px;
+  }
+
+  .lb-next {
+    right: 8px;
+  }
+}
+
+.lightbox-enter-active,
+.lightbox-leave-active {
+  transition: opacity 0.2s ease;
+}
+
+.lightbox-enter-from,
+.lightbox-leave-to {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lightbox-enter-active,
+  .lightbox-leave-active {
+    transition: none;
+  }
 }
 
 .phone figcaption,
