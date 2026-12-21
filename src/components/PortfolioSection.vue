@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue'
+
 interface Screen {
   src: string
   caption: string
@@ -17,6 +19,8 @@ interface Work {
   device?: 'mobile' | 'desktop'
   // 選填：網站或展示連結
   link?: string
+  // 選填：示範影片連結
+  video?: string
 }
 
 const works: Work[] = [
@@ -56,12 +60,33 @@ const works: Work[] = [
     ],
     tags: ['PWA', '多人共享', '資料視覺化', '角色設計'],
     screens: [
-      { src: '/works/maomaoshu7/01-home.png', caption: '首頁' },
-      { src: '/works/maomaoshu7/02-feed.png', caption: '快速記錄' },
-      { src: '/works/maomaoshu7/03-timeline.png', caption: '時間軸' },
-      { src: '/works/maomaoshu7/04-calendar.png', caption: '月曆檢視' },
-      { src: '/works/maomaoshu7/05-stats.png', caption: '統計圖表' },
-      { src: '/works/maomaoshu7/06-pets.png', caption: '多寵物管理' }
+      { src: '/works/maomaoshu8/01-home.jpg', caption: '首頁' },
+      { src: '/works/maomaoshu8/02-quick-record.jpg', caption: '快速記錄' },
+      { src: '/works/maomaoshu8/03-pets.jpg', caption: '多寵物管理' },
+      { src: '/works/maomaoshu8/04-tasks.jpg', caption: '任務提醒' },
+      { src: '/works/maomaoshu8/05-settings.jpg', caption: '家庭與設定' }
+    ]
+  },
+  {
+    title: '小資麥當當',
+    category: '個人產品 · 點餐省錢工具',
+    tagline: '幫你算出最便宜的點法',
+    desc: '揪團買速食時，套餐、1+1、甜心卡、加購和會員點數怎麼搭最划算？只要選好大家要吃什麼，系統自動比對所有組合，算出付現最少的點法。',
+    features: [
+      '實測同一份餐點，亂點 $659，照著點只要 $410',
+      '自動搭配套餐、優惠券與點數，算出最低付現金額',
+      '依點餐時間與取餐方式（店內、得來速、外送）過濾可用優惠',
+      '會員點數、點點卡餘額一起納入計算',
+      '完整菜單與優惠列表，可搜尋、依分類瀏覽'
+    ],
+    tags: ['PWA', '最佳化演算法', '角色設計'],
+    link: 'https://maidangdang.vercel.app/',
+    video: 'https://www.threads.com/share/JhbIwXBr9',
+    screens: [
+      { src: '/works/madangdang/01-order.jpg', caption: '點餐設定' },
+      { src: '/works/madangdang/02-best-plan.jpg', caption: '最便宜的點法' },
+      { src: '/works/madangdang/03-menu.jpg', caption: '菜單' },
+      { src: '/works/madangdang/04-deals.jpg', caption: '優惠與點數' }
     ]
   },
   {
@@ -84,6 +109,91 @@ const works: Work[] = [
     ]
   }
 ]
+
+// ── 吉祥物展示 ──
+const mascots = [
+  {
+    name: '包包',
+    app: 'Zhizhang7 記帳',
+    desc: '愛存錢的錢包，快超支時會跳出來提醒你',
+    src: '/works/mascots/baobao.png',
+    srcset: undefined as string | undefined
+  },
+  {
+    name: '阿多',
+    app: 'maomaoshu 寵物紀錄',
+    desc: '陪你記錄毛孩日常，照顧完成會開心揮手',
+    src: '/works/mascots/poodle-320.webp',
+    srcset: '/works/mascots/poodle-320.webp 1x, /works/mascots/poodle-640.webp 2x'
+  },
+  {
+    name: '小薯',
+    app: '小資麥當當',
+    desc: '幫你精打細算，省到錢就開心跳起來',
+    src: '/works/mascots/fries.png',
+    srcset: undefined as string | undefined
+  }
+]
+
+// ── 截圖放大檢視 ──
+const viewer = ref<{ w: number; i: number } | null>(null)
+const viewWork = computed(() => (viewer.value ? works[viewer.value.w] : null))
+const viewScreen = computed(() =>
+  viewer.value && viewWork.value ? viewWork.value.screens[viewer.value.i] : null
+)
+const closeBtn = ref<HTMLButtonElement | null>(null)
+let lastFocus: HTMLElement | null = null
+let touchX: number | null = null
+
+function openViewer(w: number, i: number, e: Event) {
+  lastFocus = e.currentTarget as HTMLElement
+  viewer.value = { w, i }
+}
+
+function closeViewer() {
+  viewer.value = null
+  lastFocus?.focus()
+}
+
+function step(d: number) {
+  if (!viewer.value || !viewWork.value) return
+  const n = viewWork.value.screens.length
+  viewer.value = { w: viewer.value.w, i: (viewer.value.i + d + n) % n }
+}
+
+function onKey(e: KeyboardEvent) {
+  if (e.key === 'Escape') closeViewer()
+  else if (e.key === 'ArrowLeft') step(-1)
+  else if (e.key === 'ArrowRight') step(1)
+}
+
+function onTouchStart(e: TouchEvent) {
+  touchX = e.touches[0]?.clientX ?? null
+}
+
+function onTouchEnd(e: TouchEvent) {
+  const end = e.changedTouches[0]?.clientX
+  if (touchX === null || end === undefined) return
+  const dx = end - touchX
+  touchX = null
+  if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1)
+}
+
+watch(viewer, (v, old) => {
+  if (v && !old) {
+    document.body.style.overflow = 'hidden'
+    window.addEventListener('keydown', onKey)
+    nextTick(() => closeBtn.value?.focus())
+  } else if (!v) {
+    document.body.style.overflow = ''
+    window.removeEventListener('keydown', onKey)
+  }
+})
+
+onBeforeUnmount(() => {
+  document.body.style.overflow = ''
+  window.removeEventListener('keydown', onKey)
+})
 </script>
 
 <template>
@@ -95,7 +205,7 @@ const works: Work[] = [
         從需求訪談到上線，每一個畫面都是我們親手規劃與開發的。
       </p>
 
-      <article v-for="w in works" :key="w.title" v-reveal="200" class="work-card">
+      <article v-for="(w, wi) in works" :key="w.title" v-reveal="200" class="work-card">
         <div class="work-info">
           <p class="work-category">{{ w.category }}</p>
           <h3 class="work-title">{{ w.title }}</h3>
@@ -107,24 +217,103 @@ const works: Work[] = [
           <ul class="work-tags">
             <li v-for="t in w.tags" :key="t">{{ t }}</li>
           </ul>
-          <a v-if="w.link" :href="w.link" target="_blank" rel="noopener" class="work-link">
-            查看作品 <span aria-hidden="true">→</span>
-          </a>
+          <div v-if="w.link || w.video" class="work-links">
+            <a v-if="w.link" :href="w.link" target="_blank" rel="noopener" class="work-link">
+              查看作品 <span aria-hidden="true">→</span>
+            </a>
+            <a v-if="w.video" :href="w.video" target="_blank" rel="noopener" class="work-link">
+              看示範影片 <span aria-hidden="true">▶</span>
+            </a>
+          </div>
         </div>
 
         <div class="work-gallery" tabindex="0" :aria-label="`${w.title} 畫面截圖，可左右滑動`">
-          <figure v-for="s in w.screens" :key="s.src" :class="w.device === 'desktop' ? 'desktop' : 'phone'">
+          <figure v-for="(s, si) in w.screens" :key="s.src" :class="w.device === 'desktop' ? 'desktop' : 'phone'">
             <div v-if="w.device === 'desktop'" class="desktop-bar" aria-hidden="true">
               <span></span><span></span><span></span>
             </div>
-            <div :class="w.device === 'desktop' ? 'desktop-frame' : 'phone-frame'">
+            <button
+              type="button"
+              class="shot-btn"
+              :class="w.device === 'desktop' ? 'desktop-frame' : 'phone-frame'"
+              :aria-label="`放大檢視：${s.caption}`"
+              @click="openViewer(wi, si, $event)"
+            >
               <img :src="s.src" :alt="`${w.title}：${s.caption}`" loading="lazy" decoding="async" />
-            </div>
+            </button>
             <figcaption>{{ s.caption }}</figcaption>
           </figure>
         </div>
       </article>
+
+      <div v-reveal="120" class="mascot-band">
+        <div class="mascot-intro">
+          <p class="work-category">角色設計</p>
+          <h3 class="mascot-heading">每個作品，都有自己的小夥伴</h3>
+          <p class="mascot-lead">
+            吉祥物不只是裝飾。它會在空白頁、完成任務、出錯時換上不同表情，讓工具多一點溫度，使用者也更願意每天打開。
+          </p>
+        </div>
+
+        <ul class="mascot-list">
+          <li v-for="m in mascots" :key="m.name" class="mascot-item">
+            <div class="mascot-stage">
+              <img :src="m.src" :srcset="m.srcset" :alt="`${m.app} 吉祥物 ${m.name}`" loading="lazy" decoding="async" />
+            </div>
+            <p class="mascot-name">{{ m.name }}</p>
+            <p class="mascot-app">{{ m.app }}</p>
+            <p class="mascot-desc">{{ m.desc }}</p>
+          </li>
+        </ul>
+      </div>
     </div>
+
+    <Teleport to="body">
+      <Transition name="lightbox">
+        <div
+          v-if="viewer && viewWork && viewScreen"
+          class="lightbox"
+          role="dialog"
+          aria-modal="true"
+          :aria-label="`${viewWork.title} 截圖放大檢視`"
+          @click.self="closeViewer"
+          @touchstart.passive="onTouchStart"
+          @touchend="onTouchEnd"
+        >
+          <button ref="closeBtn" type="button" class="lb-btn lb-close" aria-label="關閉" @click="closeViewer">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+          </button>
+
+          <button
+            v-if="viewWork.screens.length > 1"
+            type="button"
+            class="lb-btn lb-nav lb-prev"
+            aria-label="上一張"
+            @click="step(-1)"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+          </button>
+
+          <figure class="lb-figure" :class="viewWork.device === 'desktop' ? 'is-desktop' : 'is-phone'">
+            <img :key="viewScreen.src" :src="viewScreen.src" :alt="`${viewWork.title}：${viewScreen.caption}`" />
+            <figcaption>
+              <span class="lb-caption">{{ viewWork.title }}・{{ viewScreen.caption }}</span>
+              <span class="lb-count">{{ viewer.i + 1 }} / {{ viewWork.screens.length }}</span>
+            </figcaption>
+          </figure>
+
+          <button
+            v-if="viewWork.screens.length > 1"
+            type="button"
+            class="lb-btn lb-nav lb-next"
+            aria-label="下一張"
+            @click="step(1)"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+          </button>
+        </div>
+      </Transition>
+    </Teleport>
   </section>
 </template>
 
@@ -247,9 +436,15 @@ const works: Work[] = [
   color: var(--accent-deep);
 }
 
+.work-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin-top: 20px;
+}
+
 .work-link {
   display: inline-block;
-  margin-top: 20px;
   font-weight: 600;
   font-size: 15px;
   color: var(--accent);
@@ -353,6 +548,274 @@ const works: Work[] = [
   object-fit: cover;
   object-position: top;
   display: block;
+}
+
+/* ── Mascot band ── */
+.mascot-band {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: 40px;
+  align-items: center;
+  margin-top: 28px;
+  padding: 40px;
+  border-radius: var(--radius-xl);
+  background: var(--bg-card-warm);
+  border: 1px dashed var(--border-medium);
+}
+
+@media (max-width: 900px) {
+  .mascot-band {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding: 28px 20px;
+  }
+}
+
+.mascot-heading {
+  margin: 0 0 12px;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.mascot-lead {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.8;
+  color: var(--text-body);
+}
+
+.mascot-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (max-width: 560px) {
+  .mascot-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+.mascot-item {
+  text-align: center;
+  padding: 20px 14px 18px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  box-shadow: var(--shadow-sm);
+}
+
+.mascot-stage {
+  height: 140px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+.mascot-stage img {
+  max-height: 100%;
+  max-width: 140px;
+  object-fit: contain;
+  transform-origin: 50% 100%;
+}
+
+.mascot-item:hover .mascot-stage img {
+  animation: mascot-hop 0.6s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+@keyframes mascot-hop {
+  0% { transform: translateY(0) scale(1, 1); }
+  30% { transform: translateY(0) scale(1.06, 0.92); }
+  60% { transform: translateY(-12px) scale(0.96, 1.05); }
+  100% { transform: translateY(0) scale(1, 1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mascot-item:hover .mascot-stage img {
+    animation: none;
+  }
+}
+
+.mascot-name {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.mascot-app {
+  margin: 2px 0 8px;
+  font-size: 12.5px;
+  color: var(--accent);
+}
+
+.mascot-desc {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+/* Screenshot frames are buttons that open the viewer */
+.shot-btn {
+  display: block;
+  width: 100%;
+  padding: 0;
+  font: inherit;
+  cursor: zoom-in;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.shot-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.desktop:hover .desktop-frame {
+  box-shadow: var(--shadow-lg);
+}
+
+/* ── Lightbox ── */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 64px 20px 24px;
+  background: rgba(var(--espresso-rgb), 0.88);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.lb-figure {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.lb-figure img {
+  display: block;
+  max-width: 100%;
+  object-fit: contain;
+  border-radius: var(--radius-lg);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+  background: var(--bg-card-warm);
+}
+
+.lb-figure.is-phone img {
+  max-height: calc(100vh - 140px);
+  max-height: calc(100dvh - 140px);
+}
+
+.lb-figure.is-desktop img {
+  max-width: min(1200px, 100%);
+  max-height: calc(100vh - 140px);
+  max-height: calc(100dvh - 140px);
+}
+
+.lb-figure figcaption {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  margin-top: 14px;
+  color: var(--text-white);
+  font-size: 15px;
+}
+
+.lb-count {
+  font-size: 13px;
+  color: var(--text-light);
+}
+
+.lb-btn {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+  color: var(--text-white);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.lb-btn:hover {
+  background: rgba(255, 255, 255, 0.26);
+}
+
+.lb-btn:focus-visible {
+  outline: 2px solid var(--ladyfinger);
+  outline-offset: 2px;
+}
+
+.lb-btn svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.lb-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+}
+
+/* 手機：左右按鈕疊在圖片兩側，也可以滑動切換 */
+@media (max-width: 640px) {
+  .lightbox {
+    padding: 64px 12px 20px;
+  }
+
+  .lb-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(var(--espresso-rgb), 0.55);
+  }
+
+  .lb-prev {
+    left: 8px;
+  }
+
+  .lb-next {
+    right: 8px;
+  }
+}
+
+.lightbox-enter-active,
+.lightbox-leave-active {
+  transition: opacity 0.2s ease;
+}
+
+.lightbox-enter-from,
+.lightbox-leave-to {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lightbox-enter-active,
+  .lightbox-leave-active {
+    transition: none;
+  }
 }
 
 .phone figcaption,

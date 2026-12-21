@@ -98,7 +98,7 @@ const emit = defineEmits<{
   position: fixed;
   inset: 0;
   z-index: 1000;
-  background: rgba(42, 18, 6, 0.6);
+  background: rgba(var(--espresso-rgb), 0.6);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
   display: flex;

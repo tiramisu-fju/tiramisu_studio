@@ -71,12 +71,12 @@ const stats = [
         <div class="hero-visual">
           <div class="hero-visual-scroll">
             <div class="hero-cake">
-              <img src="/brand/hero-cake.webp" alt="" width="465" height="468" fetchpriority="high">
+              <img src="/brand/hero-cake.webp" alt="" width="800" height="700" fetchpriority="high">
             </div>
 
             <div class="brand-lockup">
               <p class="lockup-name">緹拉米蘇</p>
-              <p class="lockup-en">Tiramisu Web Studio</p>
+              <p class="lockup-en">Tiramisu Studio</p>
               <p class="lockup-tagline">網站開發 × 部署維運 × 使用者體驗</p>
             </div>
           </div>
@@ -102,8 +102,8 @@ const stats = [
   position: relative;
   overflow: hidden;
   background:
-    radial-gradient(ellipse 60% 70% at 78% 40%, rgba(232, 201, 160, 0.35) 0%, transparent 70%),
-    linear-gradient(180deg, var(--bg-page) 0%, #F3EAD6 100%);
+    radial-gradient(ellipse 60% 70% at 78% 40%, rgba(var(--ladyfinger-rgb), 0.35) 0%, transparent 70%),
+    linear-gradient(180deg, var(--bg-page) 0%, var(--bg-muted) 100%);
   border-bottom: 1px solid var(--border-light);
 }
 
@@ -136,7 +136,7 @@ const stats = [
   content: '';
   position: absolute;
   inset: 4% 14% 30%;
-  background: radial-gradient(circle, rgba(232, 201, 160, 0.7) 0%, transparent 68%);
+  background: radial-gradient(circle, rgba(var(--ladyfinger-rgb), 0.7) 0%, transparent 68%);
   filter: blur(12px);
   animation: logo-glow 5s ease-in-out 1s infinite;
 }
@@ -344,7 +344,7 @@ const stats = [
 .gradient-text {
   color: var(--text-main);
   /* Highlight band follows the text across wrapped lines */
-  background: linear-gradient(transparent 68%, rgba(232, 201, 160, 0.6) 68%, rgba(232, 201, 160, 0.6) 90%, transparent 90%);
+  background: linear-gradient(transparent 68%, rgba(var(--ladyfinger-rgb), 0.6) 68%, rgba(var(--ladyfinger-rgb), 0.6) 90%, transparent 90%);
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
 }
