@@ -31,6 +31,14 @@
               <span class="channel-label">PRO360 專家合作：</span>
               <a href="https://www.pro360.com.tw/service/724506" target="_blank" rel="noopener noreferrer" class="channel-link">PRO360 官方驗證頁面連結 →</a>
             </div>
+            <div class="channel-item">
+              <span class="channel-label">Instagram：</span>
+              <a href="https://www.instagram.com/_tiramisu_studio_/" target="_blank" rel="noopener noreferrer" class="channel-link">@_tiramisu_studio_</a>
+            </div>
+            <div class="channel-item">
+              <span class="channel-label">Threads：</span>
+              <a href="https://www.threads.com/@_tiramisu_studio_" target="_blank" rel="noopener noreferrer" class="channel-link">@_tiramisu_studio_</a>
+            </div>
           </div>
         </div>
       </div>

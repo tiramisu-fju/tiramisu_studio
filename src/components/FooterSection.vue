@@ -16,13 +16,43 @@ const scrollToTop = () => {
           </div>
         </div>
 
-        <button type="button" class="back-top-btn" @click="scrollToTop">
+        <div class="footer-actions">
+          <a
+            href="https://www.instagram.com/_tiramisu_studio_/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="social-btn"
+            aria-label="Instagram"
+            title="Instagram"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+              <circle cx="12" cy="12" r="4"></circle>
+              <circle cx="17.5" cy="6.5" r="0.6" fill="currentColor"></circle>
+            </svg>
+          </a>
+          <a
+            href="https://www.threads.com/@_tiramisu_studio_"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="social-btn"
+            aria-label="Threads"
+            title="Threads"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="3.5"></circle>
+              <path d="M15.5 12v1.5a2.5 2.5 0 0 0 5 0V12a8.5 8.5 0 1 0-3.4 6.8"></path>
+            </svg>
+          </a>
+
+          <button type="button" class="back-top-btn" @click="scrollToTop">
           <span>回到頂端</span>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
             <line x1="12" y1="19" x2="12" y2="5"></line>
             <polyline points="5 12 12 5 19 12"></polyline>
           </svg>
-        </button>
+          </button>
+        </div>
       </div>
 
       <div class="footer-divider"></div>
@@ -90,6 +120,35 @@ const scrollToTop = () => {
   font-size: 13.5px;
   color: var(--text-muted);
   margin-top: 2px;
+}
+
+.footer-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.social-btn {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--bg-card);
+  border: 1px solid var(--border-medium);
+  color: var(--text-main);
+  transition: var(--transition);
+}
+
+.social-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+.social-btn:hover {
+  background: var(--text-main);
+  color: #FFFFFF;
+  border-color: var(--text-main);
 }
 
 .back-top-btn {
