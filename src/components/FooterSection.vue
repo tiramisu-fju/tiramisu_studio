@@ -11,7 +11,7 @@ const scrollToTop = () => {
         <div class="footer-brand">
           <img class="footer-icon" src="/brand/logo-icon.webp" alt="" width="52" height="52" loading="lazy">
           <div>
-            <div class="footer-logo">緹拉米蘇 <span class="footer-logo-en">Tiramisu Web Studio</span></div>
+            <div class="footer-logo">緹拉米蘇 <span class="footer-logo-en">Tiramisu Studio</span></div>
             <div class="footer-slogan">從設計到上線維護，一層一層幫你把網站做好</div>
           </div>
         </div>
@@ -58,7 +58,7 @@ const scrollToTop = () => {
       <div class="footer-divider"></div>
 
       <div class="footer-meta-row">
-        <span>© 2026 緹拉米蘇 Tiramisu Web Studio</span>
+        <span>© 2026 緹拉米蘇 Tiramisu Studio</span>
         <span>台北市 · 服務全台遠端合作 · 本網站原始碼 100% 自研不外包</span>
       </div>    </div>
   </footer>

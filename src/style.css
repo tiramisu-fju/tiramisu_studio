@@ -1,36 +1,42 @@
 :root {
   /* Tiramisu Palette — sampled from public/tiramisu_logo */
-  --accent: #5B7536;               /* Mint Leaf (logo garnish) */
-  --accent-rgb: 91, 117, 54;
-  --accent-deep: #3F5424;          /* Deep Leaf */
-  --accent-light: #EDF2E2;         /* Leaf Tint */
-  --accent-border: #CBD8B4;        /* Soft Leaf */
+  --accent: #6E7520;               /* Matcha Leaf (logo garnish, darkened for AA contrast) */
+  --accent-rgb: 110, 117, 32;
+  --accent-deep: #4F5417;          /* Deep Leaf (logo leaf outline) */
+  --accent-light: #F3F4DC;         /* Leaf Tint */
+  --accent-border: #DADCA8;        /* Soft Leaf */
+  --leaf-bright: #B5B948;           /* Logo leaf mid-tone, for dark backgrounds */
 
-  --cocoa-dark: #4F1D08;           /* Logo wordmark brown */
-  --espresso-black: #2A1206;       /* Ultra Deep Espresso */
+  --cocoa-dark: #56230B;           /* Logo outline & wordmark brown */
+  --cocoa: #69310D;                /* Logo cocoa layer */
+  --cocoa-mid: #934D2E;            /* Logo cocoa powder */
+  --cocoa-rgb: 86, 35, 11;
+  --espresso-black: #2B1105;       /* Logo outline, deepest */
+  --espresso-rgb: 43, 17, 5;
 
-  --leaf-green: #5B7536;           /* Mint Leaf (logo garnish) */
-  --leaf-green-light: #EDF2E2;
+  --leaf-green: var(--accent);
+  --leaf-green-light: var(--accent-light);
 
-  --ladyfinger: #E8C9A0;           /* Sponge tone, accent on dark bg */
+  --ladyfinger: #FBDEB3;           /* Logo sponge layer, accent on dark bg */
+  --ladyfinger-rgb: 251, 222, 179;
 
   --bg-page: #F9F5E8;              /* Logo cream background */
   --bg-card: #FFFDF8;
   --bg-card-warm: #FCF7EC;
-  --bg-dark: #2E1508;              /* Dark Roast Chocolate Section */
-  --bg-dark-card: #3A1D0E;
-  --bg-muted: #F2E9D6;
+  --bg-dark: #3A1707;              /* Deep logo cocoa section */
+  --bg-dark-card: #4A1F0B;
+  --bg-muted: #F5EACE;              /* Logo mascarpone cream */
   --bg-input: #FFFDF8;
 
-  --text-main: #4F1D08;            /* Logo wordmark brown */
-  --text-body: #5C3A28;            /* Warm Mocha Body */
-  --text-muted: #856A57;           /* Latte Muted */
-  --text-light: #D9C4AC;
+  --text-main: var(--cocoa-dark);
+  --text-body: var(--cocoa);       /* Logo cocoa */
+  --text-muted: var(--cocoa-mid);  /* Logo cocoa powder */
+  --text-light: #DCC0A0;           /* Logo sponge, muted for dark bg */
   --text-white: #FFFFFF;
 
   --border-light: #ECE1CC;
   --border-medium: #DCC9AC;
-  --border-dark: #553521;
+  --border-dark: #6B391E;            /* Logo cocoa shadow */
 
   /* jf open 粉圓（Huninn）圓體字，缺字時退回 Noto Sans TC */
   --font-sans: 'Huninn', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -43,9 +49,9 @@
   --radius-xl: 20px;
   --radius-pill: 9999px;
 
-  --shadow-sm: 0 1px 3px rgba(79, 29, 8, 0.05);
-  --shadow-md: 0 6px 16px rgba(79, 29, 8, 0.07);
-  --shadow-lg: 0 14px 36px rgba(79, 29, 8, 0.12);
+  --shadow-sm: 0 1px 3px rgba(var(--cocoa-rgb), 0.05);
+  --shadow-md: 0 6px 16px rgba(var(--cocoa-rgb), 0.07);
+  --shadow-lg: 0 14px 36px rgba(var(--cocoa-rgb), 0.12);
 
   --transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }

@@ -691,7 +691,7 @@ onBeforeUnmount(() => {
   justify-content: center;
   gap: 16px;
   padding: 64px 20px 24px;
-  background: rgba(30, 12, 4, 0.88);
+  background: rgba(var(--espresso-rgb), 0.88);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
 }
@@ -789,7 +789,7 @@ onBeforeUnmount(() => {
     position: absolute;
     top: 50%;
     transform: translateY(-50%);
-    background: rgba(30, 12, 4, 0.55);
+    background: rgba(var(--espresso-rgb), 0.55);
   }
 
   .lb-prev {

@@ -22,8 +22,8 @@ const allCases: CaseItem[] = [
     solution: '線上即時桌位訂位、LINE 自動推播通知、店員專屬後台看板',
     result: '手機版 Google Lighthouse 98 分，300ms 快速載入',
     highlights: ['24H 線上訂位', 'LINE 官方推播', '桌位狀態即時同步', 'Lighthouse 98分'],
-    mockupBg: '#FFF7ED',
-    accentColor: '#EA580C'
+    mockupBg: '#FCEFD9',
+    accentColor: '#A5521F'
   },
   {
     id: 'salon-booking',
@@ -35,8 +35,8 @@ const allCases: CaseItem[] = [
     solution: '依設計師自選時段、款式圖鑑加購、自動行事曆提醒與訂金扣抵',
     result: 'Redis 毫秒級時段防衝突鎖定，杜絕重複預約',
     highlights: ['多設計師時段排程', '施作項目計時加選', '防重複預約鎖定', '簡訊與 LINE 提醒'],
-    mockupBg: '#FDF2F8',
-    accentColor: '#DB2777'
+    mockupBg: '#F5E9DF',
+    accentColor: '#663311'
   },
   {
     id: 'clinic-official',
@@ -48,8 +48,8 @@ const allCases: CaseItem[] = [
     solution: '後台一鍵自主更新週門診時刻表、最新衛教公告、醫師資歷簡介',
     result: '符合 WCAG 2.1 AA 級無障礙閱讀規範，高齡友善大字體',
     highlights: ['自主更新門診動態', '醫療法規友善排版', '無障礙 AA 級標準', '在地 SEO 排名優化'],
-    mockupBg: '#F0FDF4',
-    accentColor: '#16A34A'
+    mockupBg: '#F3F4DC',
+    accentColor: '#6E7520'
   },
   {
     id: 'photo-portfolio',
@@ -61,8 +61,8 @@ const allCases: CaseItem[] = [
     solution: '瀑布流超高清作品集分類、拍攝方案線上即時試算、客製詢價單',
     result: '次世代 WebP/AVIF 自動壓縮圖床，首頁開啟小於 0.6 秒',
     highlights: ['極致無損圖片加載', '客製化方案試算器', '多維度作品分類標籤', '詢價意向自動收集'],
-    mockupBg: '#F8FAFC',
-    accentColor: '#0284C7'
+    mockupBg: '#F2E9D6',
+    accentColor: '#4F1D08'
   }
 ]
 
@@ -286,7 +286,7 @@ const openDemo = (item: CaseItem) => {
 
 .thumb-metrics {
   font-size: 11px;
-  color: #16A34A;
+  color: var(--accent);
   font-weight: 600;
   margin-top: 6px;
 }

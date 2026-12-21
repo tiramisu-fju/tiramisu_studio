@@ -23,7 +23,7 @@ const closeMenu = () => {
           <img class="brand-icon" src="/brand/logo-anim.webp" alt="" width="44" height="44">
         </picture>
         <span class="brand-text">緹拉米蘇</span>
-        <span class="brand-sub">Tiramisu Web Studio</span>
+        <span class="brand-sub">Tiramisu Studio</span>
       </a>
 
       <!-- Desktop Nav Links -->

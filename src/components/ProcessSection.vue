@@ -459,7 +459,7 @@ const goToStep = (i: number) => {
 }
 
 .guarantee-card:hover {
-  border-color: #6B4530;
+  border-color: var(--cocoa-mid);
   transform: translateY(-2px);
 }
 
