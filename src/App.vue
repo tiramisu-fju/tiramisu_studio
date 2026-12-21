@@ -2,8 +2,10 @@
 import Navbar from './components/Navbar.vue'
 import HeroSection from './components/HeroSection.vue'
 import ServicesSection from './components/ServicesSection.vue'
+import WhySection from './components/WhySection.vue'
 import ApproachSection from './components/ApproachSection.vue'
 import PortfolioSection from './components/PortfolioSection.vue'
+import QuoteSection from './components/QuoteSection.vue'
 import ProcessSection from './components/ProcessSection.vue'
 import AboutSection from './components/AboutSection.vue'
 import FaqSection from './components/FaqSection.vue'
@@ -20,8 +22,10 @@ import FooterSection from './components/FooterSection.vue'
     <main>
       <HeroSection />
       <ServicesSection />
+      <WhySection />
       <ApproachSection />
       <PortfolioSection />
+      <QuoteSection />
       <ProcessSection />
       <AboutSection />
       <FaqSection />

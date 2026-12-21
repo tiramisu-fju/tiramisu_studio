@@ -21,7 +21,7 @@ const faqs: FaqItem[] = [
   },
   {
     q: '從開始到正式上線大概需要多久時間？',
-    a: '輕量形象站約 2～3 週，品牌官網約 3～5 週，預約或電商整合系統約 4～8 週。確切時程會在合約中清楚約定各階段驗收里程碑，以確保如期上線。'
+    a: '一頁式網站約 2～3 週，形象官網約 3～5 週，美業預約系統或電商網站約 4～8 週。確切時程會在合約中清楚約定各階段驗收里程碑，以確保如期上線。'
   },
   {
     q: '付款方式是什麼？可以分階段支付嗎？',
@@ -43,7 +43,7 @@ const toggleFaq = (index: number) => {
 <template>
   <section id="faq" class="faq-section">
     <div class="faq-container">
-      <p v-reveal class="section-label">06 / FAQ</p>
+      <p v-reveal class="section-label">08 / FAQ</p>
       <h2 v-reveal="80" class="section-title">第一次做網站常問的問題</h2>
       <p v-reveal="160" class="section-desc">
         我們將客戶最常關心的疑慮整理於此。如果您有其他特定問題，隨時歡迎<a

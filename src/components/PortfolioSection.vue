@@ -199,7 +199,7 @@ onBeforeUnmount(() => {
 <template>
   <section id="portfolio" class="portfolio-section">
     <div class="container">
-      <p v-reveal class="section-label">03 / PORTFOLIO</p>
+      <p v-reveal class="section-label">04 / PORTFOLIO</p>
       <h2 v-reveal="80" class="section-title">作品集</h2>
       <p v-reveal="160" class="section-desc">
         從需求訪談到上線，每一個畫面都是我們親手規劃與開發的。

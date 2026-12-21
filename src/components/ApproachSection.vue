@@ -44,7 +44,7 @@ const principles = [
 <template>
   <section id="approach" class="approach-section">
     <div class="container">
-      <p v-reveal class="section-label">02 / APPROACH</p>
+      <p v-reveal class="section-label">03 / APPROACH</p>
       <h2 v-reveal="80" class="section-title">我們的設計重點</h2>
       <p v-reveal="160" class="keywords">
         <template v-for="(k, i) in keywords" :key="k">
