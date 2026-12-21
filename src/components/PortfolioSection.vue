@@ -110,6 +110,31 @@ const works: Work[] = [
   }
 ]
 
+// ── 吉祥物展示 ──
+const mascots = [
+  {
+    name: '包包',
+    app: 'Zhizhang7 記帳',
+    desc: '愛存錢的錢包，快超支時會跳出來提醒你',
+    src: '/works/mascots/baobao.png',
+    srcset: undefined as string | undefined
+  },
+  {
+    name: '阿多',
+    app: 'maomaoshu 寵物紀錄',
+    desc: '陪你記錄毛孩日常，照顧完成會開心揮手',
+    src: '/works/mascots/poodle-320.webp',
+    srcset: '/works/mascots/poodle-320.webp 1x, /works/mascots/poodle-640.webp 2x'
+  },
+  {
+    name: '小薯',
+    app: '小資麥當當',
+    desc: '幫你精打細算，省到錢就開心跳起來',
+    src: '/works/mascots/fries.png',
+    srcset: undefined as string | undefined
+  }
+]
+
 // ── 截圖放大檢視 ──
 const viewer = ref<{ w: number; i: number } | null>(null)
 const viewWork = computed(() => (viewer.value ? works[viewer.value.w] : null))
@@ -220,6 +245,27 @@ onBeforeUnmount(() => {
           </figure>
         </div>
       </article>
+
+      <div v-reveal="120" class="mascot-band">
+        <div class="mascot-intro">
+          <p class="work-category">角色設計</p>
+          <h3 class="mascot-heading">每個作品，都有自己的小夥伴</h3>
+          <p class="mascot-lead">
+            吉祥物不只是裝飾。它會在空白頁、完成任務、出錯時換上不同表情，讓工具多一點溫度，使用者也更願意每天打開。
+          </p>
+        </div>
+
+        <ul class="mascot-list">
+          <li v-for="m in mascots" :key="m.name" class="mascot-item">
+            <div class="mascot-stage">
+              <img :src="m.src" :srcset="m.srcset" :alt="`${m.app} 吉祥物 ${m.name}`" loading="lazy" decoding="async" />
+            </div>
+            <p class="mascot-name">{{ m.name }}</p>
+            <p class="mascot-app">{{ m.app }}</p>
+            <p class="mascot-desc">{{ m.desc }}</p>
+          </li>
+        </ul>
+      </div>
     </div>
 
     <Teleport to="body">
@@ -502,6 +548,117 @@ onBeforeUnmount(() => {
   object-fit: cover;
   object-position: top;
   display: block;
+}
+
+/* ── Mascot band ── */
+.mascot-band {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: 40px;
+  align-items: center;
+  margin-top: 28px;
+  padding: 40px;
+  border-radius: var(--radius-xl);
+  background: var(--bg-card-warm);
+  border: 1px dashed var(--border-medium);
+}
+
+@media (max-width: 900px) {
+  .mascot-band {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding: 28px 20px;
+  }
+}
+
+.mascot-heading {
+  margin: 0 0 12px;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.mascot-lead {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.8;
+  color: var(--text-body);
+}
+
+.mascot-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (max-width: 560px) {
+  .mascot-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+.mascot-item {
+  text-align: center;
+  padding: 20px 14px 18px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  box-shadow: var(--shadow-sm);
+}
+
+.mascot-stage {
+  height: 140px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+.mascot-stage img {
+  max-height: 100%;
+  max-width: 140px;
+  object-fit: contain;
+  transform-origin: 50% 100%;
+}
+
+.mascot-item:hover .mascot-stage img {
+  animation: mascot-hop 0.6s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+@keyframes mascot-hop {
+  0% { transform: translateY(0) scale(1, 1); }
+  30% { transform: translateY(0) scale(1.06, 0.92); }
+  60% { transform: translateY(-12px) scale(0.96, 1.05); }
+  100% { transform: translateY(0) scale(1, 1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mascot-item:hover .mascot-stage img {
+    animation: none;
+  }
+}
+
+.mascot-name {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.mascot-app {
+  margin: 2px 0 8px;
+  font-size: 12.5px;
+  color: var(--accent);
+}
+
+.mascot-desc {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--text-muted);
 }
 
 /* Screenshot frames are buttons that open the viewer */
