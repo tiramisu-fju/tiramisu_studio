@@ -19,6 +19,8 @@ interface Work {
   device?: 'mobile' | 'desktop'
   // 選填：網站或展示連結
   link?: string
+  // 選填：示範影片連結
+  video?: string
 }
 
 const works: Work[] = [
@@ -71,12 +73,15 @@ const works: Work[] = [
     tagline: '幫你算出最便宜的點法',
     desc: '揪團買速食時，套餐、1+1、甜心卡、加購和會員點數怎麼搭最划算？只要選好大家要吃什麼，系統自動比對所有組合，算出付現最少的點法。',
     features: [
+      '實測同一份餐點，亂點 $659，照著點只要 $410',
       '自動搭配套餐、優惠券與點數，算出最低付現金額',
       '依點餐時間與取餐方式（店內、得來速、外送）過濾可用優惠',
       '會員點數、點點卡餘額一起納入計算',
       '完整菜單與優惠列表，可搜尋、依分類瀏覽'
     ],
     tags: ['PWA', '最佳化演算法', '角色設計'],
+    link: 'https://maidangdang.vercel.app/',
+    video: 'https://www.threads.com/share/JhbIwXBr9',
     screens: [
       { src: '/works/madangdang/01-order.jpg', caption: '點餐設定' },
       { src: '/works/madangdang/02-best-plan.jpg', caption: '最便宜的點法' },
@@ -187,9 +192,14 @@ onBeforeUnmount(() => {
           <ul class="work-tags">
             <li v-for="t in w.tags" :key="t">{{ t }}</li>
           </ul>
-          <a v-if="w.link" :href="w.link" target="_blank" rel="noopener" class="work-link">
-            查看作品 <span aria-hidden="true">→</span>
-          </a>
+          <div v-if="w.link || w.video" class="work-links">
+            <a v-if="w.link" :href="w.link" target="_blank" rel="noopener" class="work-link">
+              查看作品 <span aria-hidden="true">→</span>
+            </a>
+            <a v-if="w.video" :href="w.video" target="_blank" rel="noopener" class="work-link">
+              看示範影片 <span aria-hidden="true">▶</span>
+            </a>
+          </div>
         </div>
 
         <div class="work-gallery" tabindex="0" :aria-label="`${w.title} 畫面截圖，可左右滑動`">
@@ -380,9 +390,15 @@ onBeforeUnmount(() => {
   color: var(--accent-deep);
 }
 
+.work-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin-top: 20px;
+}
+
 .work-link {
   display: inline-block;
-  margin-top: 20px;
   font-weight: 600;
   font-size: 15px;
   color: var(--accent);
