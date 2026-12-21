@@ -56,11 +56,11 @@ const works: Work[] = [
     ],
     tags: ['PWA', '多人共享', '資料視覺化', '角色設計'],
     screens: [
-      { src: '/works/maomaoshu8/S__124166147.jpg', caption: '首頁' },
-      { src: '/works/maomaoshu8/S__124166148.jpg', caption: '快速記錄' },
-      { src: '/works/maomaoshu8/S__124166149.jpg', caption: '多寵物管理' },
-      { src: '/works/maomaoshu8/S__124166150.jpg', caption: '任務提醒' },
-      { src: '/works/maomaoshu8/S__124166151.jpg', caption: '家庭與設定' }
+      { src: '/works/maomaoshu8/01-home.jpg', caption: '首頁' },
+      { src: '/works/maomaoshu8/02-quick-record.jpg', caption: '快速記錄' },
+      { src: '/works/maomaoshu8/03-pets.jpg', caption: '多寵物管理' },
+      { src: '/works/maomaoshu8/04-tasks.jpg', caption: '任務提醒' },
+      { src: '/works/maomaoshu8/05-settings.jpg', caption: '家庭與設定' }
     ]
   },
   {
@@ -76,10 +76,10 @@ const works: Work[] = [
     ],
     tags: ['PWA', '最佳化演算法', '角色設計'],
     screens: [
-      { src: '/works/madangdang/S__124174339.jpg', caption: '點餐設定' },
-      { src: '/works/madangdang/S__124174340.jpg', caption: '最便宜的點法' },
-      { src: '/works/madangdang/S__124174341.jpg', caption: '菜單' },
-      { src: '/works/madangdang/S__124174343.jpg', caption: '優惠與點數' }
+      { src: '/works/madangdang/01-order.jpg', caption: '點餐設定' },
+      { src: '/works/madangdang/02-best-plan.jpg', caption: '最便宜的點法' },
+      { src: '/works/madangdang/03-menu.jpg', caption: '菜單' },
+      { src: '/works/madangdang/04-deals.jpg', caption: '優惠與點數' }
     ]
   },
   {
