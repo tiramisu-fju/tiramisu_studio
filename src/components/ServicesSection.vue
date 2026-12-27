@@ -108,7 +108,7 @@ const services = [
       <p v-reveal class="section-label">01 / SERVICES</p>
       <h2 v-reveal="80" class="section-title">服務內容</h2>
       <p v-reveal="160" class="section-desc">
-        從網站設計、客製系統開發到部署上線與長期維護，全程由同一組工程師負責到底。
+        從網站設計、客製系統開發到部署上線與長期維護，全程由同一位工程師負責到底。
       </p>
 
       <div v-reveal="240" class="pillars" aria-label="服務範疇">
