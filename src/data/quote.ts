@@ -1,82 +1,110 @@
-// 報價試算參考價：所有金額（新台幣、未稅）集中在此調整。
-// 每個項目都是 [最低, 最高] 區間；試算結果會加總後四捨五入到百位。
-// 最低價取自計價表的「起價」，最高價為試算用的參考上限。
+// 報價試算價目表：所有金額（新台幣）集中在此調整。
+// price 是目前的特價；original 是原本計價表上的價格，有填才會顯示劃線原價。
+// 原價只能填實際報過的價格（公平交易法：不得虛構原價營造折扣）。
 
-export type PriceRange = [min: number, max: number]
-
-export interface SiteType {
+export interface PriceItem {
   id: string
   name: string
-  desc: string
-  price: PriceRange
-  /** 此類型已內含的功能 id，勾選時顯示「方案已含」且不加價 */
-  includes: string[]
-  /** 方案已內含的頁數，超過才計入新增內頁費 */
-  includedPages: number
-  /** 上線後選購維護費（每月起價） */
-  maintenance: number
+  price: number
+  original?: number
 }
 
-export interface Feature {
+export interface FeatureGroup {
   id: string
   name: string
-  desc: string
-  /** 有 unit 時為單價，可選數量（例如每家金流、每種語言） */
-  price: PriceRange
-  unit?: string
-  maxQty?: number
+  items: PriceItem[]
 }
 
-export const siteTypes: SiteType[] = [
+export interface Package {
+  id: string
+  name: string
+  /** 整套方案為「左右」的參考價 */
+  price: number
+  original?: number
+}
+
+/** 頁數計價：第一頁＝一頁式網站，之後每多一頁另計 */
+export const firstPage: PriceItem = { id: 'onepage', name: '一頁式網站', price: 99, original: 15000 }
+export const extraPage: PriceItem = { id: 'page', name: '多一頁', price: 99, original: 2000 }
+export const maxPages = 20
+
+export const featureGroups: FeatureGroup[] = [
   {
-    id: 'onepage',
-    name: '一頁式網站',
-    desc: '店家介紹／個人作品集／活動頁，手機版＋基本 SEO',
-    price: [15000, 25000],
-    includes: [],
-    includedPages: 1,
-    maintenance: 800
+    id: 'edit',
+    name: '網站修改',
+    items: [
+      { id: 'edit-content', name: '改字改圖', price: 99 },
+      { id: 'edit-layout', name: '改版面', price: 199 }
+    ]
   },
   {
-    id: 'brand',
-    name: '形象官網',
-    desc: '5–8 頁客製設計，含內容管理後台，可自己更新',
-    price: [40000, 60000],
-    includes: [],
-    includedPages: 5,
-    maintenance: 1200
+    id: 'member',
+    name: '會員',
+    items: [
+      { id: 'member', name: '會員系統', price: 999, original: 10000 },
+      { id: 'vip', name: 'VIP', price: 599 },
+      { id: 'email-verify', name: 'Email 驗證', price: 299 },
+      { id: 'social-login', name: 'LINE／Google 登入', price: 299, original: 3000 }
+    ]
   },
   {
-    id: 'booking',
-    name: '美業預約系統',
-    desc: '線上預約頁＋後台管理，客人自選服務與時段',
-    price: [50000, 80000],
-    includes: [],
-    includedPages: 1,
-    maintenance: 2500
+    id: 'marketing',
+    name: '行銷',
+    items: [
+      { id: 'points', name: '集點', price: 599 },
+      { id: 'coupon', name: '優惠券', price: 599 },
+      { id: 'stored-value', name: '儲值金', price: 599 }
+    ]
   },
   {
     id: 'commerce',
-    name: '電商網站',
-    desc: '商品、購物車、金物流串接、訂單後台',
-    price: [100000, 150000],
-    includes: ['payment', 'logistics'],
-    includedPages: 5,
-    maintenance: 2500
+    name: '電商',
+    items: [
+      { id: 'cart', name: '購物車訂單', price: 1499 },
+      { id: 'inventory', name: '庫存', price: 399 },
+      { id: 'payment', name: '金流', price: 999, original: 4000 },
+      { id: 'invoice', name: '電子發票', price: 799, original: 5000 },
+      { id: 'digital-delivery', name: '虛擬商品自動交付', price: 599 }
+    ]
+  },
+  {
+    id: 'operation',
+    name: '營運管理',
+    items: [
+      { id: 'admin', name: '管理後台', price: 999 },
+      { id: 'booking', name: '線上預約', price: 1499 },
+      { id: 'shift', name: '排班', price: 599 },
+      { id: 'clock-in', name: '打卡', price: 599 },
+      { id: 'report', name: '報表', price: 499 }
+    ]
+  },
+  {
+    id: 'line-ai',
+    name: 'LINE 與 AI',
+    items: [
+      { id: 'line-push', name: 'LINE 推播', price: 599 },
+      { id: 'line-bot', name: 'LINE 機器人', price: 999 },
+      { id: 'line-setup', name: 'LINE 串接設定', price: 500 },
+      { id: 'ai-support', name: 'AI 客服', price: 1499 }
+    ]
+  },
+  {
+    id: 'other',
+    name: '其他',
+    items: [{ id: 'domain', name: '代辦網域', price: 199 }]
   }
 ]
 
-/** 超過方案內含頁數時，每新增一頁的價格 */
-export const extraPagePrice: PriceRange = [2000, 5000]
-export const maxPages = 20
+/** 週期性費用：不計入一次性總價，另外列出 */
+export const recurring = [
+  { name: '代管', price: '299／年' },
+  { name: 'SEO／GEO／AEO', price: '400／月', note: '只限熟客' }
+]
 
-export const features: Feature[] = [
-  { id: 'form', name: '聯絡／詢價表單', desc: '客人線上留資料、詢價', price: [2000, 5000] },
-  { id: 'member', name: '會員系統', desc: '會員註冊登入與資料管理', price: [10000, 20000] },
-  { id: 'social', name: 'LINE／Google 登入', desc: '一鍵用常用帳號登入', price: [3000, 6000] },
-  { id: 'payment', name: '金流串接', desc: '綠界、藍新等，每家計價', price: [4000, 8000], unit: '家', maxQty: 3 },
-  { id: 'logistics', name: '物流串接', desc: '超商取貨、宅配', price: [4000, 8000] },
-  { id: 'invoice', name: '電子發票串接', desc: '結帳自動開立電子發票', price: [5000, 10000] },
-  { id: 'i18n', name: '多語系', desc: '每增加一種語言（不含翻譯）', price: [5000, 10000], unit: '語', maxQty: 5 },
-  { id: 'lineoa', name: 'LINE 官方帳號建置', desc: '帳號設定、圖文選單、自動回覆', price: [1800, 3500] }
+export const packages: Package[] = [
+  { id: 'brand', name: '形象官網', price: 2980, original: 40000 },
+  { id: 'booking', name: '預約系統', price: 5800, original: 50000 },
+  { id: 'shop', name: '網路商店', price: 6800, original: 100000 },
+  { id: 'member-shop', name: '會員商店', price: 9800 },
+  { id: 'internal', name: '企業內部系統', price: 6800 }
 ]

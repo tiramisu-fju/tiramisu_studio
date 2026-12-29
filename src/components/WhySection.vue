@@ -102,10 +102,6 @@ const reasons = [
 
       <div v-reveal class="why-footer">
         <p class="why-location">座標台北／新北，服務全台灣。</p>
-        <p class="why-budget">
-          <strong>預算有限？</strong>
-          我們也可以協助設定現成的預約工具＋做一頁品牌官網，先上線、先接客，之後做大了再升級客製。
-        </p>
       </div>
     </div>
   </section>
@@ -178,12 +174,8 @@ const reasons = [
 
 .why-footer {
   margin-top: 32px;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px 32px;
   padding: 20px 24px;
+  text-align: center;
   border-radius: var(--radius-lg);
   background: var(--bg-muted);
 }
@@ -197,14 +189,6 @@ const reasons = [
 
 .why-location {
   font-weight: 600;
-  color: var(--text-main);
-}
-
-.why-budget {
-  flex: 1 1 420px;
-}
-
-.why-budget strong {
   color: var(--text-main);
 }
 </style>
