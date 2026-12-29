@@ -59,7 +59,7 @@ const scrollToTop = () => {
 
       <div class="footer-meta-row">
         <span>© 2026 緹拉米蘇 Tiramisu Studio</span>
-        <span>台北市 · 服務全台遠端合作 · 本網站原始碼 100% 自研不外包</span>
+        <span>台北／新北 · 服務全台遠端合作 · 本網站原始碼 100% 自研不外包</span>
       </div>    </div>
   </footer>
 </template>
