@@ -29,8 +29,10 @@ const closeMenu = () => {
       <!-- Desktop Nav Links -->
       <nav class="nav-links" aria-label="主選單">
         <a href="#services" class="nav-link">服務</a>
+        <a href="#why" class="nav-link">優勢</a>
         <a href="#approach" class="nav-link">設計重點</a>
         <a href="#portfolio" class="nav-link">作品集</a>
+        <a href="#quote" class="nav-link">報價試算</a>
         <a href="#process" class="nav-link">合作流程</a>
         <a href="#about" class="nav-link">關於我們</a>
         <a href="#faq" class="nav-link">常見問題</a>
@@ -58,8 +60,10 @@ const closeMenu = () => {
     <div class="mobile-drawer" :class="{ active: isMenuOpen }">
       <div class="mobile-drawer-inner">
         <a href="#services" class="mobile-link" @click="closeMenu">服務範疇</a>
+        <a href="#why" class="mobile-link" @click="closeMenu">為什麼選我們</a>
         <a href="#approach" class="mobile-link" @click="closeMenu">設計重點</a>
         <a href="#portfolio" class="mobile-link" @click="closeMenu">作品集</a>
+        <a href="#quote" class="mobile-link" @click="closeMenu">報價試算</a>
         <a href="#process" class="mobile-link" @click="closeMenu">合作流程</a>
         <a href="#about" class="mobile-link" @click="closeMenu">關於我們</a>
         <a href="#faq" class="mobile-link" @click="closeMenu">常見問題</a>

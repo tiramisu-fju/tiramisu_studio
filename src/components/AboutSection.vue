@@ -68,7 +68,7 @@ const stack = [
 <template>
   <section id="about" class="about-section">
     <div class="container">
-      <p v-reveal class="section-label">05 / ABOUT</p>
+      <p v-reveal class="section-label">07 / ABOUT</p>
       <h2 v-reveal="80" class="section-title">從程式到雲端，技術都在自己手上</h2>
       <p v-reveal="160" class="section-desc">
         累積約 5 年網站開發經驗，前後端、資料庫、雲端部署到資安維運都由團隊內部完成，不需要外包任何一個環節。比起堆砌技術名詞，我們更擅長把複雜的系統架構拆解成你聽得懂的白話，讓你清楚每一個決定背後的原因。

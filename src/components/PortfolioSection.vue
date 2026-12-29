@@ -2,7 +2,13 @@
 import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue'
 
 interface Screen {
+  // 放大檢視用的原尺寸 WebP
   src: string
+  // 作品集列表用的縮圖（手機截圖 480px 寬、電腦截圖 1040px 寬）
+  thumb: string
+  // 縮圖實際尺寸，給 <img> 的 width / height
+  w: number
+  h: number
   caption: string
 }
 
@@ -37,14 +43,14 @@ const works: Work[] = [
     ],
     tags: ['PWA', 'Google 登入', '角色設計', 'RWD'],
     screens: [
-      { src: '/works/zhizhang7/08-splash.png', caption: '啟動畫面' },
-      { src: '/works/zhizhang7/01-login.png', caption: '登入頁' },
-      { src: '/works/zhizhang7/02-home.png', caption: '收支總覽' },
-      { src: '/works/zhizhang7/03-budget.png', caption: '每月預算' },
-      { src: '/works/zhizhang7/04-budget-categories.png', caption: '分類預算' },
-      { src: '/works/zhizhang7/05-preorder.png', caption: '預購清單' },
-      { src: '/works/zhizhang7/06-accounts.png', caption: '帳戶管理' },
-      { src: '/works/zhizhang7/07-payment.png', caption: '收款單分享' }
+      { src: '/works/zhizhang7/08-splash.webp', thumb: '/works/zhizhang7/08-splash-thumb.webp', w: 480, h: 1029, caption: '啟動畫面' },
+      { src: '/works/zhizhang7/01-login.webp', thumb: '/works/zhizhang7/01-login-thumb.webp', w: 480, h: 1046, caption: '登入頁' },
+      { src: '/works/zhizhang7/02-home.webp', thumb: '/works/zhizhang7/02-home-thumb.webp', w: 480, h: 1060, caption: '收支總覽' },
+      { src: '/works/zhizhang7/03-budget.webp', thumb: '/works/zhizhang7/03-budget-thumb.webp', w: 480, h: 1039, caption: '每月預算' },
+      { src: '/works/zhizhang7/04-budget-categories.webp', thumb: '/works/zhizhang7/04-budget-categories-thumb.webp', w: 480, h: 1056, caption: '分類預算' },
+      { src: '/works/zhizhang7/05-preorder.webp', thumb: '/works/zhizhang7/05-preorder-thumb.webp', w: 480, h: 1058, caption: '預購清單' },
+      { src: '/works/zhizhang7/06-accounts.webp', thumb: '/works/zhizhang7/06-accounts-thumb.webp', w: 480, h: 1050, caption: '帳戶管理' },
+      { src: '/works/zhizhang7/07-payment.webp', thumb: '/works/zhizhang7/07-payment-thumb.webp', w: 480, h: 1057, caption: '收款單分享' }
     ]
   },
   {
@@ -60,11 +66,11 @@ const works: Work[] = [
     ],
     tags: ['PWA', '多人共享', '資料視覺化', '角色設計'],
     screens: [
-      { src: '/works/maomaoshu8/01-home.jpg', caption: '首頁' },
-      { src: '/works/maomaoshu8/02-quick-record.jpg', caption: '快速記錄' },
-      { src: '/works/maomaoshu8/03-pets.jpg', caption: '多寵物管理' },
-      { src: '/works/maomaoshu8/04-tasks.jpg', caption: '任務提醒' },
-      { src: '/works/maomaoshu8/05-settings.jpg', caption: '家庭與設定' }
+      { src: '/works/maomaoshu8/01-home.webp', thumb: '/works/maomaoshu8/01-home-thumb.webp', w: 480, h: 1044, caption: '首頁' },
+      { src: '/works/maomaoshu8/02-quick-record.webp', thumb: '/works/maomaoshu8/02-quick-record-thumb.webp', w: 480, h: 1044, caption: '快速記錄' },
+      { src: '/works/maomaoshu8/03-pets.webp', thumb: '/works/maomaoshu8/03-pets-thumb.webp', w: 480, h: 1044, caption: '多寵物管理' },
+      { src: '/works/maomaoshu8/04-tasks.webp', thumb: '/works/maomaoshu8/04-tasks-thumb.webp', w: 480, h: 1044, caption: '任務提醒' },
+      { src: '/works/maomaoshu8/05-settings.webp', thumb: '/works/maomaoshu8/05-settings-thumb.webp', w: 480, h: 1044, caption: '家庭與設定' }
     ]
   },
   {
@@ -83,10 +89,10 @@ const works: Work[] = [
     link: 'https://maidangdang.vercel.app/',
     video: 'https://www.threads.com/share/JhbIwXBr9',
     screens: [
-      { src: '/works/madangdang/01-order.jpg', caption: '點餐設定' },
-      { src: '/works/madangdang/02-best-plan.jpg', caption: '最便宜的點法' },
-      { src: '/works/madangdang/03-menu.jpg', caption: '菜單' },
-      { src: '/works/madangdang/04-deals.jpg', caption: '優惠與點數' }
+      { src: '/works/madangdang/01-order.webp', thumb: '/works/madangdang/01-order-thumb.webp', w: 480, h: 1044, caption: '點餐設定' },
+      { src: '/works/madangdang/02-best-plan.webp', thumb: '/works/madangdang/02-best-plan-thumb.webp', w: 480, h: 1044, caption: '最便宜的點法' },
+      { src: '/works/madangdang/03-menu.webp', thumb: '/works/madangdang/03-menu-thumb.webp', w: 480, h: 1044, caption: '菜單' },
+      { src: '/works/madangdang/04-deals.webp', thumb: '/works/madangdang/04-deals-thumb.webp', w: 480, h: 1044, caption: '優惠與點數' }
     ]
   },
   {
@@ -103,9 +109,9 @@ const works: Work[] = [
     tags: ['Web App', '即時狀態', '教育'],
     device: 'desktop',
     screens: [
-      { src: '/works/classcue/01-seatmap.png', caption: '教室座位表' },
-      { src: '/works/classcue/02-queue.png', caption: '登記座位與排隊' },
-      { src: '/works/classcue/03-onboarding.png', caption: '新手教學' }
+      { src: '/works/classcue/01-seatmap.webp', thumb: '/works/classcue/01-seatmap-thumb.webp', w: 1040, h: 499, caption: '教室座位表' },
+      { src: '/works/classcue/02-queue.webp', thumb: '/works/classcue/02-queue-thumb.webp', w: 1040, h: 503, caption: '登記座位與排隊' },
+      { src: '/works/classcue/03-onboarding.webp', thumb: '/works/classcue/03-onboarding-thumb.webp', w: 1040, h: 496, caption: '新手教學' }
     ]
   }
 ]
@@ -199,7 +205,7 @@ onBeforeUnmount(() => {
 <template>
   <section id="portfolio" class="portfolio-section">
     <div class="container">
-      <p v-reveal class="section-label">03 / PORTFOLIO</p>
+      <p v-reveal class="section-label">04 / PORTFOLIO</p>
       <h2 v-reveal="80" class="section-title">作品集</h2>
       <p v-reveal="160" class="section-desc">
         從需求訪談到上線，每一個畫面都是我們親手規劃與開發的。
@@ -239,7 +245,7 @@ onBeforeUnmount(() => {
               :aria-label="`放大檢視：${s.caption}`"
               @click="openViewer(wi, si, $event)"
             >
-              <img :src="s.src" :alt="`${w.title}：${s.caption}`" loading="lazy" decoding="async" />
+              <img :src="s.thumb" :width="s.w" :height="s.h" :alt="`${w.title}：${s.caption}`" loading="lazy" decoding="async" />
             </button>
             <figcaption>{{ s.caption }}</figcaption>
           </figure>
