@@ -19,12 +19,14 @@ interface Line {
   label: string
   price: number
   original: number
+  estimated: boolean
 }
 
 const toLine = (item: PriceItem, n = 1, label = item.name): Line => ({
   label,
   price: item.price * n,
-  original: (item.original ?? item.price) * n
+  original: (item.original ?? item.price) * n,
+  estimated: !!item.estimated
 })
 
 const lines = computed<Line[]>(() => {
@@ -43,6 +45,7 @@ const lines = computed<Line[]>(() => {
 const total = computed(() => lines.value.reduce((s, l) => s + l.price, 0))
 const originalTotal = computed(() => lines.value.reduce((s, l) => s + l.original, 0))
 const saved = computed(() => originalTotal.value - total.value)
+const hasEstimated = computed(() => lines.value.some((l) => l.estimated))
 
 const fmt = (n: number) => n.toLocaleString('en-US')
 
@@ -107,13 +110,14 @@ const adjustPages = (delta: number) => {
                     </span>
                     <span class="feature-name">{{ f.name }}</span>
                     <span class="feature-price">
-                      <s v-if="f.original" class="orig"><span class="sr-only">原價</span>{{ fmt(f.original) }}</s>
+                      <s v-if="f.original" class="orig"><span class="sr-only">原價</span>{{ fmt(f.original) }}</s><span v-if="f.estimated" class="est-mark" title="依原計價標準估算">＊</span>
                       <strong class="sale">{{ fmt(f.price) }}</strong>
                     </span>
                   </label>
                 </div>
               </div>
             </div>
+            <p class="est-note">＊原價依我們原本的計價標準估算，供比較參考。</p>
           </fieldset>
 
           <div class="packages">
@@ -121,7 +125,9 @@ const adjustPages = (delta: number) => {
             <div class="package-grid">
               <div v-for="p in packages" :key="p.id" class="package-card">
                 <span class="package-name">{{ p.name }}</span>
-                <s v-if="p.original" class="orig package-orig"><span class="sr-only">原價</span>NT$ {{ fmt(p.original) }}</s>
+                <span v-if="p.original" class="package-orig">
+                  <s class="orig"><span class="sr-only">原價</span>NT$ {{ fmt(p.original) }}</s><span v-if="p.estimated" class="est-mark" title="依原計價標準估算">＊</span>
+                </span>
                 <span class="package-price">約 NT$ <strong>{{ fmt(p.price) }}</strong></span>
               </div>
             </div>
@@ -145,7 +151,7 @@ const adjustPages = (delta: number) => {
             <li v-for="l in lines" :key="l.label">
               <span>{{ l.label }}</span>
               <span class="line-price">
-                <s v-if="l.original > l.price" class="line-orig"><span class="sr-only">原價</span>{{ fmt(l.original) }}</s>
+                <s v-if="l.original > l.price" class="line-orig"><span class="sr-only">原價</span>{{ fmt(l.original) }}<template v-if="l.estimated">＊</template></s>
                 {{ fmt(l.price) }}
               </span>
             </li>
@@ -160,7 +166,7 @@ const adjustPages = (delta: number) => {
           </ul>
 
           <p class="result-note">
-            週期性費用不計入總額。主機、第三方服務（如金流手續費）費用另計，會事先說明。
+            <template v-if="hasEstimated">＊原價依原計價標準估算。</template>週期性費用不計入總額。主機、第三方服務（如金流手續費）費用另計，會事先說明。
           </p>
 
           <div class="result-actions">
@@ -205,6 +211,18 @@ const adjustPages = (delta: number) => {
   font-weight: 400;
   opacity: 0.75;
   text-decoration-thickness: 1.5px;
+}
+
+.est-mark {
+  margin-left: -4px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.est-note {
+  margin: 14px 0 0;
+  font-size: 13px;
+  color: var(--text-muted);
 }
 
 .sale {
